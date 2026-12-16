@@ -902,7 +902,10 @@ async function testeVencido(forcar) {
     const resta = fim - Date.now();
     if (resta > 0) {
       const h = Math.floor(resta / 3600000), min = Math.floor((resta % 3600000) / 60000);
-      aviso.textContent = `Teste grátis até ${ate[2].padStart(2, "0")}h${ate[3] === "00" ? "" : ate[3]} (falta${h === 1 || (!h && min === 1) ? "" : "m"} ${h ? `${h} h ${min} min` : `${Math.max(1, min)} min`})`;
+      const dias = Math.floor(resta / 86400000), [, mes, dia] = ate[1].split("-");
+      aviso.textContent = dias >= 1
+        ? `Liberado até ${dia}/${mes} (falta${dias === 1 ? "" : "m"} ${dias} dia${dias === 1 ? "" : "s"})`
+        : `Teste grátis até ${ate[2].padStart(2, "0")}h${ate[3] === "00" ? "" : ate[3]} (falta${h === 1 || (!h && min === 1) ? "" : "m"} ${h ? `${h} h ${min} min` : `${Math.max(1, min)} min`})`;
       tirarTrava(); return false;
     }
     aviso.textContent = "Teste grátis expirado";
