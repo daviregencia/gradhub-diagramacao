@@ -466,7 +466,7 @@ function arteDeCantos(m, arte) {
   let e = L / 2, f = L / 2;
   const ok = vazia(L / 2);
   if (ok) { while (e > 0 && vazia(e - 1)) e--; while (f < L - 1 && vazia(f + 1)) f++; }
-  const r = ok && f - e > L * 0.2 && e > 0 && f < L - 1;   // meio vazio (mais de 20% da largura) e algo de cada lado
+  const r = ok && f - e > L * 0.2 && (e > 0 || f < L - 1);   // meio vazio (mais de 20% da largura) e algo em pelo menos um lado
   artesCantos.set(m.id, r); return r;
 }
 
