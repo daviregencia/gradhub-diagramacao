@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>GradHub Diagramação</title>
+<link rel="icon" href="icones/i32.png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fontes/gradhub/fontes.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header><img src="icones/i48.png" alt=""><h1>GradHub <span>Diagramação</span></h1><span id="teste-aviso"></span></header>
+<main>
+  <section class="cartao">
+    <h2>1. Escolha os modelos</h2>
+    <div id="modelos"></div>
+  </section>
+
+  <section class="cartao">
+    <h2>2. Textos (valem para todas as fotos)</h2>
+    <div id="linhas" class="linhas"></div>
+    <div id="extras" class="linhas"></div>
+    <p class="dica">Cada texto só entra nos modelos que têm esse campo. O nome do aluno é digitado na prévia, foto por foto.</p>
+  </section>
+
+  <section class="cartao">
+    <h2>3. Jogue as fotos aqui</h2>
+    <div id="soltar" class="soltar">
+      <strong>Arraste as fotos ou as pastas dos alunos para cá</strong>
+      <span>ou</span>
+      <div class="botoes">
+        <label class="botao">Escolher fotos<input id="arquivos" type="file" accept="image/jpeg,image/png" multiple hidden></label>
+        <label class="botao">Escolher pasta<input id="pasta" type="file" webkitdirectory multiple hidden></label>
+      </div>
+    </div>
+    <div id="lista" class="lista"></div>
+  </section>
+
+  <section class="cartao" id="previa-cartao" hidden>
+    <h2>4. Prévia e nome de cada aluno</h2>
+    <div class="navega">
+      <button id="anterior" class="botao" title="Foto anterior">◀</button>
+      <span id="contador"></span>
+      <button id="proxima" class="botao" title="Próxima foto">▶</button>
+      <select id="previa-modelo" title="Modelo da prévia"></select>
+      <label class="check" id="inteira-caixa"><input id="inteira" type="checkbox"> Ver a foto inteira</label>
+    </div>
+    <label class="nome-grande">Nome do aluno desta foto
+      <input id="nome-atual" type="text" autocomplete="off" placeholder="Digite o nome e aperte Enter para ir à próxima foto">
+    </label>
+    <div class="altura" id="altura-caixa" hidden>
+      <span>Altura do rodapé</span>
+      <button id="descer" class="botao" title="Descer o rodapé">▼ Descer</button>
+      <input id="altura" type="range" min="-10" max="40" step="0.5" value="0">
+      <button id="subir" class="botao" title="Subir o rodapé">▲ Subir</button>
+      <output id="altura-valor">0%</output>
+      <button id="altura-zero" class="link">Voltar ao lugar original</button>
+    </div>
+    <div class="previa-caixa"><canvas id="previa"></canvas></div>
+    <p class="dica"><b>Textos:</b> arraste para mudar de lugar (vale para todas as fotos deste modelo).
+      <button id="centralizar" class="link">Voltar os textos para o lugar original</button></p>
+    <p class="dica" id="dica-rodape" hidden><b>Foto:</b> sai inteira, no tamanho original, sem corte. O rodapé se ajusta à largura de cada foto; em foto deitada ele fica menor e centralizado.</p>
+    <p class="dica" id="dica-foto"><b>Foto:</b> arraste a foto para enquadrar e use a rodinha do mouse para zoom (vale só para esta foto).
+      <button id="foto-centro" class="link">Voltar a foto ao centro</button></p>
+  </section>
+
+  <section class="cartao acao">
+    <div class="opcoes">
+      <label>Nome do arquivo ZIP (vai para Downloads) <input id="saida" type="text" value="Fotos diagramadas"></label>
+    </div>
+    <button id="diagramar" class="principal" disabled>Diagramar</button>
+    <div id="progresso" class="progresso" hidden><div></div></div>
+    <p id="status" class="status"></p>
+  </section>
+</main>
+<script src="licenca.js"></script>
+<script src="modelos.js"></script>
+<script src="modelos-gradhub.js"></script>
+<script src="zip.js"></script>
+<script src="diagramar.js"></script>
+</body>
+</html>
