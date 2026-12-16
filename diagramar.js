@@ -865,7 +865,8 @@ async function situacao(forcar) {
       clearTimeout(t);
       if (r.ok) {
         const lista = await r.json();
-        const estado = String((lista.clientes || {})[CODIGO_CLIENTE] || "bloqueado").toLowerCase();
+        // "ate 2026-12-16 11:00" = teste até esse horário (horário de Brasília)
+        const estado = String((lista.clientes || {})[CODIGO_CLIENTE] || "bloqueado").toLowerCase().trim();
         await guardar_lib({ estado, em: Date.now() });
       }
     } catch {}
@@ -893,6 +894,19 @@ async function testeVencido(forcar) {
   if (est === "sem-internet") {
     aviso.textContent = "Sem conexão";
     mostrarTrava("Conecte à internet", ["O GradHub Diagramação precisa de internet para conferir a liberação.", "Conecte o computador e aguarde alguns segundos."]);
+    return true;
+  }
+  const ate = /^at[eé]\s+(\d{4}-\d{2}-\d{2})[ t](\d{1,2}):(\d{2})$/.exec(est);
+  if (ate) {
+    const fim = Date.parse(`${ate[1]}T${ate[2].padStart(2, "0")}:${ate[3]}:00-03:00`);
+    const resta = fim - Date.now();
+    if (resta > 0) {
+      const h = Math.floor(resta / 3600000), min = Math.floor((resta % 3600000) / 60000);
+      aviso.textContent = `Teste grátis até ${ate[2].padStart(2, "0")}h${ate[3] === "00" ? "" : ate[3]} (falta${h === 1 || (!h && min === 1) ? "" : "m"} ${h ? `${h} h ${min} min` : `${Math.max(1, min)} min`})`;
+      tirarTrava(); return false;
+    }
+    aviso.textContent = "Teste grátis expirado";
+    mostrarTrava("Teste grátis expirado", ["O período de teste do GradHub Diagramação terminou.", "Para continuar usando, fale com o GradHub."]);
     return true;
   }
   if (est !== "teste") {
